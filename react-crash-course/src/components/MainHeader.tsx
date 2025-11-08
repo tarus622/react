@@ -1,10 +1,8 @@
-import { MdPostAdd, MdMessage } from 'react-icons/md';
-import classes from './MainHeader.module.css';
-import type { PropsWithChildren } from 'react';
+import { Link } from "react-router-dom";
+import { MdPostAdd, MdMessage } from "react-icons/md";
+import classes from "./MainHeader.module.css";
 
-type MainHeaderProps = PropsWithChildren<{ onCreatePost: React.MouseEventHandler<HTMLButtonElement> }>;
-
-function MainHeader(props: MainHeaderProps) {
+function MainHeader() {
   return (
     <header className={classes.header}>
       <h1 className={classes.logo}>
@@ -12,10 +10,10 @@ function MainHeader(props: MainHeaderProps) {
         React Poster
       </h1>
       <p>
-        <button className={classes.button} onClick={props.onCreatePost}>
+        <Link to="create-post" className={classes.button}>
           <MdPostAdd size={18} />
           New Post
-        </button>
+        </Link>
       </p>
     </header>
   );
